@@ -1,0 +1,12 @@
+[Unit]
+Description=Tune virbr-uplink bridges and taps for vJunos-PE Riot DPDK
+After=libvirtd.service network-online.target
+Wants=libvirtd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/bash -c 'sleep 10; for iface in virbr-uplink1 virbr-uplink2 $(brctl show virbr-uplink1 virbr-uplink2 | awk "/vnet/ {print \$NF}"); do ip link set dev "$iface" up mtu 9216 promisc on; ethtool -K "$iface" rx off tx off sg off tso off ufo off gso off gro off lro off 2>/dev/null || true; done'
+
+[Install]
+WantedBy=multi-user.target

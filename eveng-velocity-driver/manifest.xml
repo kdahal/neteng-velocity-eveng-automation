@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resourceDriver>
+  <manifestVersion>1.4</manifestVersion>
+  <version>1.0.0</version>
+  <vendor>Custom</vendor>
+  <supportCustomArguments>true</supportCustomArguments>
+  <language>python</language>
+  <interface>Orchestration</interface>
+  <entryPoint>rp_eveng_poc.py</entryPoint>
+  <resourceProperties>
+    <property optional="true">
+      <name>eve_url</name>
+      <description>EVE-NG Pro REST API base URL</description>
+    </property>
+    <property optional="true">
+      <name>eve_username</name>
+      <description>EVE-NG Pro username</description>
+    </property>
+    <property optional="true">
+      <name>eve_password</name>
+      <description>EVE-NG Pro password</description>
+    </property>
+    <property optional="true">
+      <name>node_template</name>
+      <description>Default node template</description>
+    </property>
+  </resourceProperties>
+</resourceDriver>

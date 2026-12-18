@@ -52,7 +52,7 @@ def query_console(host: str, port: int, is_junos: bool = False) -> str:
         return f"Error: {e}"
 
 
-def run_junos_cli(commands: str, timeout: int = 120) -> str:
+def run_junos_cli(commands: str, timeout: int = 180) -> str:
     cmd = [
         "sshpass", "-p", PE_PASS,
         "ssh", "-o", "StrictHostKeyChecking=no",
@@ -128,7 +128,7 @@ def verify_orange_er_pe_01() -> bool:
 def test_evc_lifecycle() -> bool:
     print("\n--- Running Simulated UNI / EVC Lifecycle Test (ge-0/0/2.100, VLAN 100) ---")
     provision = (
-        "configure; "
+        "configure private; "
         "set interfaces ge-0/0/2 flexible-vlan-tagging; "
         "set interfaces ge-0/0/2 encapsulation flexible-ethernet-services; "
         "set interfaces ge-0/0/2 unit 100 description E2E-SIM-EVC-100; "
@@ -146,7 +146,7 @@ def test_evc_lifecycle() -> bool:
         return False
     print("[PASS] Fabric Port EVC ge-0/0/2.100 provisioned & verified (admin up, multiservice).")
 
-    teardown = "configure; delete interfaces ge-0/0/2; commit and-quit"
+    teardown = "configure private; delete interfaces ge-0/0/2; commit and-quit"
     out_td = run_junos_cli(teardown)
     if "commit complete" not in out_td:
         print(f"[FAIL] EVC teardown failed: {out_td.strip()}")

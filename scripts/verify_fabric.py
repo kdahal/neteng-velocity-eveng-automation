@@ -217,7 +217,12 @@ def main():
             print("\n[!] EVC lifecycle verification failed.")
             sys.exit(1)
         print("\n[✓] Orange-ER-PE-01 core fabric & EVC lifecycle verified.")
-        sys.exit(0)
+        hold_sec = int(os.environ.get("DEMO_HOLD_SECONDS", "0") or 0)
+    if hold_sec > 0:
+        print(f"[*] Holding active sandbox open for {hold_sec}s for live demo inspection...")
+        time.sleep(hold_sec)
+
+    sys.exit(0)
 
     if args.pe_only:
         ok = verify_orange_er_pe_01()

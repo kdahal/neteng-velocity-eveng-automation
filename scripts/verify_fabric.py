@@ -52,7 +52,7 @@ def query_console(host: str, port: int, is_junos: bool = False) -> str:
         return f"Error: {e}"
 
 
-def run_junos_cli(commands: str, timeout: int = 30) -> str:
+def run_junos_cli(commands: str, timeout: int = 120) -> str:
     cmd = [
         "sshpass", "-p", PE_PASS,
         "ssh", "-o", "StrictHostKeyChecking=no",

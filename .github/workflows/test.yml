@@ -30,4 +30,4 @@ jobs:
       - name: Run Fabric Connectivity Regression
         run: |
           echo "Executing automated network tests against EVE-NG nodes..."
-          /home/kumar/velocity-env/bin/python3 scripts/verify_fabric.py
+          /home/kumar/velocity-env/bin/python3 scripts/verify_fabric.py --test-evc
